@@ -1274,7 +1274,7 @@
                                             <h5 class="fw-bold" x-text="course.course.name"></h5>
                                             <div class="mt-3">
                                                 <small class="text-muted d-block">Duration</small>
-                                                <span class="fw-600" x-text="course.duration || 'N/A'"></span>
+                                                <span class="fw-600" x-text="((course.duration || (course.course ? course.course.duration : '')) ? (course.duration || (course.course ? course.course.duration : '')) + ' Years' : 'N/A')"></span>
                                             </div>
                                             <div class="mt-auto pt-3 border-top text-center">
                                                 <span class="text-primary fw-bold">Explore Details</span>
@@ -1327,11 +1327,11 @@
                                     <!-- Common Header Stats -->
                                     <div class="row g-3 mb-4">
                                         <!-- Duration - Univ/Inst -->
-                                        <template x-if="selectedCourse?.duration">
+                                        <template x-if="selectedCourse?.duration || selectedCourse?.course?.duration">
                                             <div class="col-md-3 col-6">
                                                 <small class="text-muted d-block">Duration</small>
                                                 <span class="fw-bold fs-5"
-                                                    x-text="selectedCourse.duration + ' Years'"></span>
+                                                    x-text="(selectedCourse.duration || selectedCourse.course.duration) + ' Years'"></span>
                                             </div>
                                         </template>
                                         <!-- Mode - Univ/Inst -->
